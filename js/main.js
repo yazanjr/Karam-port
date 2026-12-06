@@ -82,10 +82,24 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeMenu(); });
 
   /* ---------- contact details ---------- */
-  var waBase = "https://wa.me/" + String(cfg.whatsapp || "").replace(/\D/g, "");
-  document.getElementById("wa-direct").href = waBase;
-  document.getElementById("email-text").textContent = cfg.email || "";
-  document.getElementById("phone-text").textContent = cfg.whatsappDisplay || "";
+  // Only show contact details that are real. Placeholder values from the template are ignored,
+  // so the live site never sends visitors to a made-up number.
+  var PLACEHOLDERS = ["962790000000", "hello@yourdomain.com"];
+  var waDigits = String(cfg.whatsapp || "").replace(/\D/g, "");
+  var hasWA = waDigits.length >= 8 && PLACEHOLDERS.indexOf(waDigits) === -1;
+  var email = String(cfg.email || "").trim();
+  var hasEmail = /.+@.+\..+/.test(email) && PLACEHOLDERS.indexOf(email) === -1;
+  var waBase = "https://wa.me/" + waDigits;
+  if (hasWA) {
+    document.getElementById("wa-direct").href = waBase;
+    document.getElementById("wa-direct").hidden = false;
+    document.getElementById("phone-text").textContent = cfg.whatsappDisplay || ("+" + waDigits);
+    document.getElementById("row-whatsapp").hidden = false;
+  }
+  if (hasEmail) {
+    document.getElementById("email-text").textContent = email;
+    document.getElementById("row-email").hidden = false;
+  }
 
   document.querySelectorAll(".copy-btn").forEach(function (btn) {
     btn.addEventListener("click", function () {
@@ -133,9 +147,30 @@
     if (f.link.value.trim()) lines.push(L[4] + ": " + f.link.value.trim());
     lines.push(L[5] + ": " + f.message.value.trim());
 
-    sendLink.href = waBase + "?text=" + encodeURIComponent(lines.join("\n"));
+    var text = lines.join("\n");
+    var preview = document.getElementById("msg-preview");
+    var copyMsg = document.getElementById("copy-msg");
+    var ready = document.getElementById("form-ready");
     resultEl.hidden = false;
-    sendLink.focus();
+    if (hasWA) {
+      sendLink.href = waBase + "?text=" + encodeURIComponent(text);
+      sendLink.hidden = false; preview.hidden = true; copyMsg.hidden = true;
+      ready.textContent = t("form.ready");
+      sendLink.focus();
+    } else {
+      // No contact channel configured yet: show the message so the visitor can copy it.
+      sendLink.hidden = true;
+      preview.textContent = text; preview.hidden = false; copyMsg.hidden = false;
+      ready.textContent = t("form.nowa");
+      copyMsg.focus();
+    }
+  });
+
+  document.getElementById("copy-msg").addEventListener("click", function () {
+    var btn = this, pre = document.getElementById("msg-preview");
+    var done = function () { btn.textContent = t("copied"); setTimeout(function () { btn.textContent = t("form.copymsg"); }, 1600); };
+    var fallback = function () { var r = document.createRange(); r.selectNodeContents(pre); var s = getSelection(); s.removeAllRanges(); s.addRange(r); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(pre.textContent).then(done, fallback); else fallback();
   });
 
   /* ---------- angled scroll reveal + count-up ---------- */

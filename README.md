@@ -8,18 +8,24 @@ A fast, dependency-free personal site (HTML, CSS, vanilla JS). Bilingual: Arabic
 .github/workflows/    deploy.yml publishes the site to GitHub Pages on every push to main
 index.html            page markup (Arabic text lives here)
 css/styles.css        all styles; design tokens at the top (:root)
-js/config.js          ← edit: WhatsApp number, email, default language
+js/config.js          ← edit: WhatsApp number, email, default language (empty = hidden)
 js/i18n.js            English translations, keyed by data-i18n
 js/main.js            language switch, mobile menu, copy buttons, form → WhatsApp
-assets/img/           portrait (cleaned, text removed), OG share image
+assets/img/           portrait (cleaned, text removed), share card (og-image.jpg, 1200×630)
 assets/logos/         client logos (Askaval, Technical Zain Al-Iraq)
+assets/icons/         favicon (SVG + PNG) and Apple touch icon
+404.html              branded "page not found" page
+robots.txt, sitemap.xml  search-engine files
 ```
 
 ## Before going live
 
 1. Open `js/config.js` and set the real WhatsApp number (digits only, e.g. `9627XXXXXXXX`) and email.
+   Until they are set, the WhatsApp buttons and contact rows stay hidden, and the form shows the visitor's
+   message for them to copy.
 2. Optionally add more client logos to `assets/logos/` and swap the monogram tiles in the Clients section.
-3. Set `og:image` in `index.html` to the absolute URL once the site has a domain.
+3. If the site moves to its own domain, replace `https://yazanjr.github.io/Karam-port/` in `index.html`
+   (canonical, Open Graph, structured data), `robots.txt` and `sitemap.xml`.
 
 ## How the contact form works
 

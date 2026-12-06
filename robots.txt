@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yazanjr.github.io/Karam-port/sitemap.xml

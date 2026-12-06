@@ -131,6 +131,8 @@ window.I18N_EN = {
   "form.submit": "Send Message",
   "form.ready": "Your message is ready. Open WhatsApp to send it:",
   "form.open": "Open WhatsApp and send",
+  "form.nowa": "Your message is ready. Copy it and send it to Karam:",
+  "form.copymsg": "Copy message",
 
   "footer.name": "Karam Jaber",
   "footer.role": "Media Buyer &amp; Performance Marketing Specialist",
@@ -138,4 +140,4 @@ window.I18N_EN = {
 };
 
 /* Strings that only exist in script (not written in the HTML). */
-window.I18N_AR_EXTRA = { "copied": "تم النسخ" };
+window.I18N_AR_EXTRA = { "copied": "تم النسخ", "form.nowa": "رسالتك جاهزة. انسخها وأرسلها لكرم:" };
