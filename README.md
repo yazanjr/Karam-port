@@ -1,6 +1,6 @@
 # Karam Jaber — Personal Portfolio
 
-A fast, dependency-free personal site (HTML, CSS, vanilla JS). Bilingual: Arabic (RTL, default) and English, switched with the button in the header. Light and dark themes follow the visitor's system setting.
+A fast, dependency-free personal site (HTML, CSS, vanilla JS). Bilingual: Arabic (RTL, default) and English, switched with the button in the header. Always light, whatever the visitor's device setting.
 
 ## Structure
 
